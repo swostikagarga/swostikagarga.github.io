@@ -1,83 +1,515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Swostika Garga — Portfolio</title>
-    <meta name="description" content="Portfolio of Swostika Garga — projects, skills, and contact." />
-    <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header>
-      <h1>Swostika Garga</h1>
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GARGA.STORE (Demo)</title>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>Hello! I'm Swostika Garga, a developer & designer who builds clean, accessible web experiences.</p>
-    </section>
+  <!-- Basic styling: modern clean design -->
+  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#8b8b8b;
+      --accent:#111;
+      --card-radius:14px;
+      --gap:22px;
+      --max-width:1200px;
+      --nav-height:90px;
+      --container-padding:24px;
+      --shadow: 0 6px 24px rgba(15,15,15,0.06);
+    }
 
-    <section id="skills" class="alt">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Flutter</li>
-        <li>PHP</li>
-        <li>MySQL</li>
-      </ul>
-    </section>
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="project">
-        <h3>Garga — E‑commerce App</h3>
-        <p>Flutter front‑end with Core PHP & MySQL backend.</p>
+    /* Header / Nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter: blur(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+    .nav {
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      gap:24px;
+      height:var(--nav-height);
+      padding:0 var(--container-padding);
+    }
+    .brand{
+      font-weight: 700;
+      font-size: 28px;
+      text-align: center; /* centers both lines */
+      line-height: 1.1;
+      letter-spacing: 2px;
+      
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-left:28px;
+      font-weight:600;
+      text-transform:uppercase;
+      font-size:14px;
+    }
+    .nav-right{
+      margin-left:auto;
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .nav a{
+      color:var(--accent);
+      text-decoration:none;
+      opacity:0.95;
+    }
+
+    /* hero */
+    .hero{
+      width:100%;
+      height:68vh;
+      min-height:420px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position:relative;
+      background:#f2f2f2;
+    }
+    .hero img{
+      width:80%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.2) translateY(50px); 
+    }
+    .hero-overlay{
+      position:absolute;
+      left:40px;
+      bottom:-20px;
+      color:white;
+      text-shadow:0 6px 20px rgba(0,0,0,0.45);
+    }
+    .hero-title{
+      font-size:54px;
+      font-weight:900;
+      letter-spacing:2px;
+      margin:0;
+      line-height:0.9;
+    }
+    .hero-sub{font-weight:700;margin-top:6px}
+
+    /* Main container */
+    .container{
+      max-width:var(--max-width);
+      margin:48px auto;
+      padding:0 var(--container-padding);
+    }
+
+    /* Section heading style like SYN CITY */
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:20px;
+    }
+    .section-left{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .big-title{
+      font-weight:900;
+      font-size:68px;
+      letter-spacing:1px;
+      margin:0;
+      line-height:0.9;
+      font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+    }
+    .muted-small{color:var(--muted); font-weight:700;}
+
+    /* product grid */
+    .collection-grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:var(--gap);
+      align-items:start;
+    }
+    .card{
+      background:white;
+      border-radius:var(--card-radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease;
+      cursor:pointer;
+    }
+    .card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(11,11,11,0.09);
+    }
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      display:block;
+    }
+    .card-body{
+      padding:14px 16px;
+    }
+    .product-title{font-weight:800; font-size:15px; margin:0 0 8px 0;}
+    .product-price{color:var(--muted); font-weight:700;}
+
+    /* carousel (row) */
+    .carousel-wrap{
+      margin-top:30px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      position:relative;
+    }
+    .carousel{
+      overflow:hidden;
+      flex:1;
+    }
+    .carousel-track{
+      display:flex;
+      gap:16px;
+      transition: transform .45s cubic-bezier(.22,.9,.31,1);
+      will-change: transform;
+    }
+    .carousel-card{
+      min-width:220px;
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .carousel-card img{width:100%; height:160px; object-fit:cover;}
+    .carousel-controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-left:10px;
+    }
+    .control-btn{
+      border:0;
+      background:#fff;
+      border-radius:50%;
+      height:44px;
+      width:44px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+
+    /* view all link at right */
+    .view-all{
+      font-weight:700;
+      text-decoration:none;
+      color:var(--accent);
+    }
+
+    hr.sep{border:0; height:2px; background:linear-gradient(90deg,#111 0 40%, rgba(0,0,0,0.06) 100%); margin:36px 0;}
+
+    /* WhatsApp floating */
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:60;
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#00b35a,#06a754);
+      box-shadow: 0 12px 32px rgba(2,104,54,0.18);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+    .whatsapp svg{width:34px;height:34px; fill:white}
+
+    /* Icons */
+    .icon{
+      width:20px;height:20px;display:inline-block;opacity:0.9
+    }
+
+    /* responsive */
+    @media (max-width:1100px){
+      .collection-grid{grid-template-columns: repeat(3, 1fr);}
+      .big-title{font-size:56px}
+    }
+    @media (max-width:820px){
+      .nav-links{display:none}
+      .collection-grid{grid-template-columns: repeat(2, 1fr);}
+      .hero{height:52vh; min-height:300px}
+      .big-title{font-size:44px}
+    }
+    @media (max-width:520px){
+      .collection-grid{grid-template-columns: 1fr;}
+      .hero{height:38vh}
+      .nav{padding:0 12px}
+      .hero-overlay{left:12px;bottom:12px}
+      .section-head{flex-direction:column;align-items:flex-start;gap:10px}
+      .big-title{font-size:32px}
+      .nav-right .small-icon{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header>
+    <nav class="nav" role="navigation">
+      <div class="brand">GARGA <span style="display:block;font-weight:300;font-size:12px">STORE</span></div>
+
+      <div class="nav-links" aria-hidden>
+        <a href="#">LATEST DROP</a>
+        <a href="#">SHOP</a>
+        <a href="#">COLLECTIONS</a>
+        <a href="#">CUSTOMISE</a>
+        <a href="#">CELEBRITY FEATURES</a>
+        <a href="#">LIMITED TIME OFFER</a>
       </div>
-      <div class="project">
-        <h3>Hotel Booking Prototype</h3>
-        <p>Room listings, availability checks, booking flows with PHP & MySQL.</p>
+
+      <div class="nav-right">
+        <a class="small-icon" href="#" title="Search">
+          <!-- small search icon -->
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 001.48-5.34C15.26 5.59 12.7 3 9.5 3S3.74 5.59 3.09 8.39A6.5 6.5 0 009.5 17c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 15a5 5 0 110-10 5 5 0 010 10z"/></svg>
+        </a>
+        <a title="Account" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.35 5-5.25S14.7 1.5 12 1.5 7 3.85 7 6.75 9.3 12 12 12zM12 14.25c-4.2 0-7.75 2.3-7.75 5.25V22h15.5v-2.5c0-2.95-3.55-5.25-7.75-5.25z"/></svg></a>
+        <a href="#" title="Cart"><svg class="icon" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.16 6l.84 2h7.66l2.18-5H5.21l1.95 3z"/></svg></a>
       </div>
-      <div class="project">
-        <h3>Cardio Risk Prediction</h3>
-        <p>Coursework exploring ML models for cardiovascular risk prediction.</p>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" aria-label="hero">
+    <!-- Put a big fashion image in images/hero.jpg -->
+    <img src="images/Untitled-6.jpg" alt="Hero image — fashion" />
+    <div class="hero-overlay" aria-hidden>
+    
+      <div class="hero-sub">PreFall '25</div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <main class="container">
+
+    <!-- SYN CITY collection -->
+    <section aria-labelledby="syn-title">
+      <div class="section-head">
+        <div class="section-left">
+          <h3 id="syn-title" class="big-title">GENESIS DROP</h3>
+          <div class="muted-small">PreFall'25</div>
+        </div>
+        <div><a class="view-all" href="#">VIEW ALL ↗</a></div>
+      </div>
+
+      <!-- collection grid -->
+      <div class="collection-grid" id="collectionGrid">
+        <article class="card">
+          <img src="images/Untitled-2.jpg" alt="Product 1">
+          <div class="card-body">
+            <h4 class="product-title">Blooming Blue</h4>
+            <div class="product-price">Rs. 1,599</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Untitled-1.jpg" alt="Product 2">
+          <div class="card-body">
+            <h4 class="product-title">NewYork INSPO</h4>
+            <div class="product-price">Rs. 1,599</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Untitled-3.jpg" alt="Product 3">
+          <div class="card-body">
+            <h4 class="product-title">SunPetal</h4>
+            <div class="product-price">Rs. 1,599 <div style="font-size:12px;color:var(--muted)">2 colors available</div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/Untitled-4.jpg" alt="Product 4">
+          <div class="card-body">
+            <h4 class="product-title">TURBO EDITION</h4>
+            <div class="product-price">Rs. 1,599</div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="experience" class="alt">
-      <h2>Experience</h2>
-      <p>Graphic Designer Intern — Ozone Offset Press (2025)</p>
-      <p>Student Developer — Coursework Projects (2024–2025)</p>
-    </section>
+    <hr class="sep">
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:hello@example.com">swostikagarga@gmail.com</a></p>
-      <p>LinkedIn: <a href="#">linkedin.com/in/swostika-garga-35ba17259/</a></p>
-      <p>GitHub: <a href="#">github.com/swostikagarga</a></p>
-      <form class="contact-form">
-        <label>Name<br><input type="text" name="name" required></label><br>
-        <label>Email<br><input type="email" name="email" required></label><br>
-        <label>Message<br><textarea name="message" rows="5" required></textarea></label><br>
-        <button type="submit">Send</button>
-      </form>
-    </section>
+    <!-- Midnight Circuits / carousel -->
+    <section aria-labelledby="midnight-title">
+      <div class="section-head">
+        <div class="section-left">
+          <h3 id="midnight-title" class="big-title" style="font-size:56px">MIDNIGHT BLOOM</h3>
+          <div class="muted-small">AW'24</div>
+        </div>
+        <div><a class="view-all" href="#">VIEW ALL ↗</a></div>
+      </div>
 
-    <footer>
-      <p>© 2025 Swostika Garga. All rights reserved.</p>
-    </footer>
-  </body>
+      <div class="carousel-wrap">
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-card">
+              <img src="images/nightdress.jpg" alt="">
+              <div style="padding:12px 10px">
+                <div style="font-weight:800">Winter PJ Set</div>
+                <div style="color:var(--muted);font-weight:700;margin-top:6px">Rs. 9,999</div>
+              </div>
+            </div>
+
+            <div class="carousel-card">
+              <img src="images/bow.jpeg" alt="">
+              <div style="padding:12px 10px">
+                <div style="font-weight:800">Black Bow</div>
+                <div style="color:var(--muted);font-weight:700;margin-top:6px">Rs. 4,999</div>
+              </div>
+            </div>
+
+            <div class="carousel-card">
+              <img src="images/pink long.jpg" alt="">
+              <div style="padding:12px 10px">
+                <div style="font-weight:800">TyeDye Longsleeve</div>
+                <div style="color:var(--muted);font-weight:700;margin-top:6px">Rs. 6,999</div>
+              </div>
+            </div>
+
+            <div class="carousel-card">
+              <img src="images/pink bow.jpg" alt="">
+              <div style="padding:12px 10px">
+                <div style="font-weight:800">Pink Bow</div>
+                <div style="color:var(--muted);font-weight:700;margin-top:6px">Rs. 3,499</div>
+              </div>
+            </div>
+
+            <!-- repeat for extra scroll area -->
+            <div class="carousel-card">
+              <img src="images/green flower.jpg" alt="">
+              <div style="padding:12px 10px">
+                <div style="font-weight:800">Green Flower</div>
+                <div style="color:var(--muted);font-weight:700;margin-top:6px">Rs. 9,999</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls" aria-hidden>
+          <button class="control-btn" id="prevBtn" title="Previous">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </button>
+          <button class="control-btn" id="nextBtn" title="Next">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- WhatsApp floating -->
+  <a target="_blank" href="https://wa.me/00000000000" class="whatsapp" aria-label="WhatsApp chat">
+    <svg viewBox="0 0 24 24" focusable="false">
+      <path d="M20.52 3.48A11.84 11.84 0 0012 0C5.37 0 .02 5.35.02 12 0 13.91.41 15.68 1.2 17.3L0 24l6.87-1.16A11.95 11.95 0 0012 24c6.63 0 12-5.35 12-12 0-3.2-1.25-6.2-3.48-8.52zM12 21.6c-.92 0-1.82-.14-2.66-.4L6.6 20.7l.83-2.34A9.94 9.94 0 012.4 12c0-5.31 4.33-9.6 9.6-9.6 2.56 0 4.96.99 6.77 2.8a9.5 9.5 0 012.8 6.8c0 5.28-4.33 9.6-9.6 9.6zM16.06 14.2c-.28-.14-1.66-.82-1.92-.92-.26-.1-.45-.14-.64.14s-.73.92-.9 1.11c-.17.19-.35.21-.64.07-1.73-.86-2.86-1.55-4.01-3.53-.3-.5.31-.46.9-1.52.1-.19.05-.35-.02-.49-.07-.14-.64-1.53-.88-2.09-.23-.55-.47-.47-.64-.47-.17 0-.36-.01-.55-.01-.19 0-.49.07-.74.34-.26.27-1 1.02-1 2.49 0 1.47 1.02 2.89 1.16 3.09.14.2 2.01 3.05 4.86 4.27 3.3 1.38 3.3.92 3.9.86.6-.06 1.96-.8 2.24-1.57.28-.77.28-1.43.2-1.57-.08-.14-.28-.2-.56-.34z"/>
+    </svg>
+  </a>
+
+  <!-- Simple JS for carousel behavior -->
+  <script>
+    // product carousel logic
+    (function(){
+      const track = document.getElementById('carouselTrack');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const card = document.querySelector('.carousel-card');
+      let cardWidth = card ? card.getBoundingClientRect().width + 16 : 240; // 16 is gap
+      let index = 0;
+
+      // recompute card width on resize
+      window.addEventListener('resize', () => {
+        const c = document.querySelector('.carousel-card');
+        cardWidth = c ? c.getBoundingClientRect().width + 16 : cardWidth;
+        // limit index so it doesn't overflow
+        fixIndexBounds();
+        update();
+      });
+
+      function fixIndexBounds(){
+        const maxIndex = Math.max(0, track.children.length - Math.floor(document.querySelector('#carousel').clientWidth / cardWidth) - 1);
+        if(index < 0) index = 0;
+        if(index > maxIndex) index = maxIndex;
+      }
+
+      function update(){
+        track.style.transform = 'translateX(' + (-index * cardWidth) + 'px)';
+      }
+
+      prevBtn.addEventListener('click', ()=> {
+        index = Math.max(0, index - 1);
+        update();
+      });
+
+      nextBtn.addEventListener('click', ()=> {
+        index = Math.min(track.children.length-1, index + 1);
+        update();
+      });
+
+      // allow swipe/drag for desktop & mobile
+      let startX = 0, currentX = 0, dragging=false;
+      track.addEventListener('pointerdown', (e)=> {
+        dragging = true;
+        startX = e.clientX;
+        track.style.transition = 'none';
+      });
+      window.addEventListener('pointermove', (e)=>{
+        if(!dragging) return;
+        currentX = e.clientX;
+        const delta = currentX - startX;
+        track.style.transform = 'translateX(' + (-index * cardWidth + delta) + 'px)';
+      });
+      window.addEventListener('pointerup', (e)=>{
+        if(!dragging) return;
+        dragging = false;
+        track.style.transition = '';
+        const delta = e.clientX - startX;
+        if(Math.abs(delta) > cardWidth/4){
+          if(delta < 0) index = Math.min(track.children.length-1, index + 1);
+          else index = Math.max(0, index - 1);
+        }
+        update();
+      });
+
+      // little auto-resize fix at start
+      setTimeout(()=>{ fixIndexBounds(); update(); }, 60);
+    })();
+
+
+    // optional: lazy load images (small enhancement)
+    if('loading' in HTMLImageElement.prototype){
+      document.querySelectorAll('img').forEach(img=> img.loading='lazy');
+    }
+  </script>
+</body>
 </html>
-
